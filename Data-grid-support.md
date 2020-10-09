@@ -27,7 +27,7 @@ __filter[brand]=brand1,brand2&filter[model]=model1__: URL query filter to filter
 __a) Pagination:__
 
 ```javascript
-/resource?page[number]=0&page[size]=10
+/resource?page[number]=0&page[size]=2
 [
  {
      "id": 1,
@@ -41,6 +41,19 @@ __a) Pagination:__
      "model": "model2"
  }
 ]
+
+HEADERS:
+vnd.ktortemplate.pagination.first: true
+vnd.ktortemplate.pagination.last: false
+vnd.ktortemplate.pagination.links.first: /resource?page[number]=0&page[size]=2
+vnd.ktortemplate.pagination.links.last: /resource?page[number]=1&page[size]=2
+vnd.ktortemplate.pagination.links.next: /resource?page[number]=1&page[size]=2
+vnd.ktortemplate.pagination.links.prev: /resource?page[number]=0&page[size]=2
+vnd.ktortemplate.pagination.links.self: /resource?page[number]=0&page[size]=2
+vnd.ktortemplate.pagination.page: 0
+vnd.ktortemplate.pagination.size: 2
+vnd.ktortemplate.pagination.total_elements: 3
+vnd.ktortemplate.pagination.total_pages: 2
 ```
 
 __b) Sorting:__
