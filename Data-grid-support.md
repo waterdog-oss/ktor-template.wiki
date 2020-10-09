@@ -29,17 +29,16 @@ __a) Pagination:__
 ```javascript
 /resource?page[number]=0&page[size]=2
 [
- {
-     "id": 1,
-     "brand": "brand1",
-     "model": "model1"
-     
- },
- {
-     "id": 2,
-     "brand": "brand2",
-     "model": "model2"
- }
+  {
+    "id": 1,
+    "brand": "brand1",
+    "model": "model1"
+  },
+  {
+    "id": 2,
+    "brand": "brand2",
+    "model": "model2"
+  }
 ]
 
 HEADERS:
@@ -61,16 +60,16 @@ __b) Sorting:__
 ```javascript
 /resource?sort[id]=desc
 [
-{
-     "id": 2,
-     "brand": "brand2",
-     "model": "model2"
- },
- {
-     "id": 1,
-     "brand": "brand1",
-     "model": "model1"
- }
+  {
+    "id": 2,
+    "brand": "brand2",
+    "model": "model2"
+  },
+  {
+    "id": 1,
+    "brand": "brand1",
+    "model": "model1"
+  }
 ]
 ```
 
@@ -79,10 +78,10 @@ __c) Filtering:__
 ```javascript
 /resource?filter[id]=1
 [
- {
-     "id": 1,
-     "brand": "brand1",
-     "model": "model1"
- }
+  {
+    "id": 1,
+    "brand": "brand1",
+    "model": "model1"
+  }
 ]
 ```
