@@ -20,37 +20,45 @@ In most cases the consumers are non-human API clients (web apps, mobile apps). U
 
 ## Proposed format:
 
-__type__: A string representing the type of error. It should follow a "standard" format, for example: "error.notFound" to capture 404 errors.
-
 __title__: A human friendly string that can help the programmer 
 
-__meta-data__: optional object detailing any error specific meta information, e.g. specific invalid fields in a request.
+__messageCode__: A string representing the generic i18n error code to be translated in the client. It should follow a "standard" format, for example: "client_error.not_found" to capture 404 errors.
 
+__errors__: Optional list detailing all specific error information, e.g. specific invalid fields in a request.
+
+> Each element of errors list have a **type** and each type can have their own attributes. You can see 2 error types in the examples bellow: `complexUserRuleViolation` and `invalidInput`. Error types should be extended/created according the need of each specific project, these are only basic examples.
+
+__type__: A string representing the specific type of error, for instance: invalidInput.
+
+__field__: The specific field with an error.
+
+
+***
 ### Examples:
 
 __a) Validation errors:__
 
 ```javascript
 {
- "type": "user.errors.invalid",
-  "title": "Some user fields are invalid. Please refer to https://...",
- "meta-data": {
-  "validation-errors": [
-   {
-    "field": "username",
-    "title": "The username should be unique",
-    "type": "user.errors.username.unique"
-   },
-   {
-    "field": "password",
-    "title": "The password has a minimum length of X.",
-    "type": "user.errors.password.minSize",
-    "args": {
-     "minSize": 10
-    }
+ "title": "Error inserting user. Please refer to https://...",
+ "messageCode": "client_error.invalid_request"
+ "errors": [
+  {
+   "type": "invalidInput",
+   "field": "username",
+   "args": {
+    "minSize": 4,
+    "maxSize": 12
    }
-  ]
- }
+  },
+  {
+   "type": "invalidInput",
+   "field": "password",
+   "args": {
+    "minSize": 10
+   }
+  }
+ ]
 }
 ```
 
@@ -58,13 +66,14 @@ __b) Generic business rule violation:__
 
 ```javascript
 {
-  "type": "user.errors.complexUserRuleViolation",
-   "title": "Request failed due to violation of rule 42. Please refer to https://...",
-  "meta-data": {
-   "error-detail":  {
-     "key1": "value1",
-     "key2": "value2"  
+  "title": "Operation not allowed for user. Please refer to https://...",
+  "messageCode": "client_error.operation_not_allowed",
+  "errors": [
+   {
+    "type": "complexUserRuleViolation"
+    "key1": "value1",
+    "key2": "value2"  
   } 
- }
+ ]
 }
 ```
