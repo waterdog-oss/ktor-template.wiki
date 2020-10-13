@@ -30,7 +30,7 @@ __errors__: Optional list detailing all specific error information, e.g. specifi
 
 > Each element of errors list have a **type** and each type can have their own attributes. You can see 2 error types in the examples bellow: `complexUserRuleViolation` and `invalidInput`. Error types should be extended/created according the need of each specific project, these are only basic examples.
 
-__type__: A string representing the specific type of error, for instance: invalidInput.
+__errorCode__: A string representing the specific type of error, for instance: invalidInput.
 
 __field__: The specific field with an error.
 
@@ -47,7 +47,7 @@ __a) Validation errors:__
  "messageCode": "client_error.invalid_request"
  "errors": [
   {
-   "type": "invalidInput",
+   "errorCode": "invalidInput",
    "field": "username",
    "args": {
     "minSize": 4,
@@ -55,7 +55,7 @@ __a) Validation errors:__
    }
   },
   {
-   "type": "invalidInput",
+   "errorCode": "invalidInput",
    "field": "password",
    "args": {
     "minSize": 10
@@ -74,7 +74,7 @@ __b) Generic business rule violation:__
  "messageCode": "client_error.operation_not_allowed",
  "errors": [
   {
-   "type": "complexUserRuleViolation"
+   "errorCode": "complexUserRuleViolation"
    "key1": "value1",
    "key2": "value2"  
   } 
