@@ -78,8 +78,10 @@ __b) Generic business rule violation:__
  "errors": [
   {
    "errorCode": "complexUserRuleViolation"
-   "key1": "value1",
-   "key2": "value2"  
+   "args": {
+       "key1": "value1",
+       "key2": "value2"
+   }
   } 
  ]
 }
