@@ -20,6 +20,8 @@ In most cases the consumers are non-human API clients (web apps, mobile apps). U
 
 ## Proposed format:
 
+The proposed format does not strictly follow the RFC 7807 because in smaller projects it is uncommon to be able to provide meaningful URIs for error documentation. However it is trivial to update this class in order to comply with said RFC.
+
 __id__: Unique identifier of the error occurrence.
 
 __title__: A human friendly string that can help the programmer 
