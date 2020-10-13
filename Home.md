@@ -17,3 +17,5 @@ The backend template provides the following features out-of-the-box:
 3 - Health check endpoint
 
 4 - Integration with SQL databases + database migrations
+
+5 - CI/CD build files for Github actions and Bitbucket pipelines
