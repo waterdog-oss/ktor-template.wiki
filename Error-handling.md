@@ -47,7 +47,7 @@ __a) Validation errors:__
  "messageCode": "client_error.invalid_request"
  "errors": [
   {
-   "errorCode": "invalidInput",
+   "errorCode": "user.errors.username.maxLengthExceeded",
    "field": "username",
    "args": {
     "minSize": 4,
@@ -55,7 +55,7 @@ __a) Validation errors:__
    }
   },
   {
-   "errorCode": "invalidInput",
+   "errorCode": "user.errors.password.minLengthNotMet",
    "field": "password",
    "args": {
     "minSize": 10
