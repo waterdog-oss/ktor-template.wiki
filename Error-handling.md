@@ -30,11 +30,11 @@ __messageCode__: A string representing the generic i18n error code to be transla
 
 __errors__: Optional list detailing all specific error information, e.g. specific invalid fields in a request.
 
-> Each element of the errors list has an **errorCode** and each type can have their own attributes. You can see 2 error scenarios in the examples below: `complexUserRuleViolation` and `invalidInput`. Error types should be extended/created according the need of each specific project, these are only basic examples.
+> Each element of the errors list has an **errorCode**, **args** and an optional **field**. You can see 2 error scenarios in the examples below: `complexUserRuleViolation` and `invalidInput`. Error types should be extended/created according the need of each specific project, these are only basic examples.
 
 __errorCode__: A string representing the specific type of error, for instance: invalidInput.
 
-__field__: The specific field with an error.
+__field__: The specific field with an error (optional, as it may not apply to all cases).
 
 __args__: Map with extra error information in the form of key-value pairs.
 
