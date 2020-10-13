@@ -20,6 +20,8 @@ In most cases the consumers are non-human API clients (web apps, mobile apps). U
 
 ## Proposed format:
 
+__id__: Unique identifier of the error occurrence.
+
 __title__: A human friendly string that can help the programmer 
 
 __messageCode__: A string representing the generic i18n error code to be translated in the client. It should follow a "standard" format, for example: "client_error.not_found" to capture 404 errors.
@@ -40,6 +42,7 @@ __a) Validation errors:__
 
 ```javascript
 {
+ "id": "9e74222e-02a8-4983-93d0-47c81e378457",
  "title": "Error inserting user. Please refer to https://...",
  "messageCode": "client_error.invalid_request"
  "errors": [
@@ -66,13 +69,14 @@ __b) Generic business rule violation:__
 
 ```javascript
 {
-  "title": "Operation not allowed for user. Please refer to https://...",
-  "messageCode": "client_error.operation_not_allowed",
-  "errors": [
-   {
-    "type": "complexUserRuleViolation"
-    "key1": "value1",
-    "key2": "value2"  
+ "id": "9e74222e-02a8-4983-93d0-47c81e378457",
+ "title": "Operation not allowed for user. Please refer to https://...",
+ "messageCode": "client_error.operation_not_allowed",
+ "errors": [
+  {
+   "type": "complexUserRuleViolation"
+   "key1": "value1",
+   "key2": "value2"  
   } 
  ]
 }
