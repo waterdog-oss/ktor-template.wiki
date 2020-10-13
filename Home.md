@@ -4,3 +4,16 @@ The ktor template is a simple, production-ready collection of libraries and best
 
 Why do this when there is something like [https://start.ktor.io/](https://start.ktor.io/)? 
 We wanted to capture and standardize our internal approaches to several recurring problems, like how to handle errors, providing the required features to feed a data grid from a list of objects coming from some database, setting up a proper health check endpoint.
+
+
+## Features
+
+The backend template provides the following features out-of-the-box:
+
+1 - Error handling
+
+2 - Data grid support
+
+3 - Health check endpoint
+
+4 - Integration with SQL databases + database migrations
