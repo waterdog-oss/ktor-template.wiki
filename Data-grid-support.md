@@ -28,60 +28,115 @@ __a) Pagination:__
 
 ```javascript
 /resource?page[number]=0&page[size]=2
-[
-  {
-    "id": 1,
-    "brand": "brand1",
-    "model": "model1"
+{
+  "meta": {
+    "page": 0,
+    "size": 2,
+    "totalElements": 5,
+    "totalPages": 3,
+    "firstPage": 0,
+    "lastPage": 2,
+    "first": true,
+    "last": false,
+    "nextPage": 1
   },
-  {
-    "id": 2,
-    "brand": "brand2",
-    "model": "model2"
+  "data": [
+    {
+      "id": 1,
+      "brand": "brand1",
+      "model": "model1"
+    },
+    {
+      "id": 2,
+      "brand": "brand2",
+      "model": "model2"
+    }
+  ],
+  "links": {
+    "self": "/resource?page[number]=0&page[size]=2",
+    "first": "/resource?page[number]=0&page[size]=2",
+    "next": "/resource?page[number]=1&page[size]=2",
+    "last": "/resource?page[number]=2&page[size]=2"
   }
-]
-
-HEADERS:
-vnd.ktortemplate.pagination.first: true
-vnd.ktortemplate.pagination.last: false
-vnd.ktortemplate.pagination.links.first: /resource?page[number]=0&page[size]=2
-vnd.ktortemplate.pagination.links.last: /resource?page[number]=1&page[size]=2
-vnd.ktortemplate.pagination.links.next: /resource?page[number]=1&page[size]=2
-vnd.ktortemplate.pagination.links.prev: /resource?page[number]=0&page[size]=2
-vnd.ktortemplate.pagination.links.self: /resource?page[number]=0&page[size]=2
-vnd.ktortemplate.pagination.page: 0
-vnd.ktortemplate.pagination.size: 2
-vnd.ktortemplate.pagination.total_elements: 3
-vnd.ktortemplate.pagination.total_pages: 2
+}
 ```
 
 __b) Sorting:__
 
 ```javascript
 /resource?sort[id]=desc
-[
-  {
-    "id": 2,
-    "brand": "brand2",
-    "model": "model2"
+{
+  "meta": {
+    "page": 0,
+    "size": 10,
+    "totalElements": 5,
+    "totalPages": 1,
+    "firstPage": 0,
+    "lastPage": 0,
+    "first": true,
+    "last": true
   },
-  {
-    "id": 1,
-    "brand": "brand1",
-    "model": "model1"
+  "data": [
+    {
+      "id": 5,
+      "brand": "brand5",
+      "model": "model5"
+    },
+    {
+      "id": 4,
+      "brand": "brand4",
+      "model": "model4"
+    },
+    {
+      "id": 3,
+      "brand": "brand3",
+      "model": "model3"
+    },
+    {
+      "id": 2,
+      "brand": "brand2",
+      "model": "model2"
+    },
+    {
+      "id": 1,
+      "brand": "brand1",
+      "model": "model1"
+    }
+  ],
+  "links": {
+    "self": "/resource?page[number]=0&page[size]=10&sort[id]=desc",
+    "first": "/resource?page[number]=0&page[size]=10&sort[id]=desc",
+    "last": "/resource?page[number]=0&page[size]=10&sort[id]=desc"
   }
-]
+}
 ```
 
 __c) Filtering:__
 
 ```javascript
 /resource?filter[id]=1
-[
-  {
-    "id": 1,
-    "brand": "brand1",
-    "model": "model1"
+{
+  "meta": {
+    "page": 0,
+    "size": 10,
+    "totalElements": 1,
+    "totalPages": 1,
+    "firstPage": 0,
+    "lastPage": 0,
+    "first": true,
+    "last": true
+  },
+  "data": [
+    {
+      "id": 1,
+      "brand": "brand1",
+      "model": "model1"
+    }
+  ],
+  "links": {
+    "self": "/resource?page[number]=0&page[size]=10&filter[id]=1",
+    "first": "/resource?page[number]=0&page[size]=10&filter[id]=1",
+    "last": "/resource?page[number]=0&page[size]=10&filter[id]=1"
   }
-]
+}
 ```
