@@ -19,3 +19,5 @@ The backend template provides the following features out-of-the-box:
 4 - Integration with SQL databases + database migrations
 
 5 - CI/CD build files for Github actions and Bitbucket pipelines
+
+6 - Configuration management
