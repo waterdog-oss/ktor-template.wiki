@@ -36,7 +36,7 @@ __errorCode__: A string representing the specific type of error, for instance: i
 
 __field__: The specific field with an error (optional, as it may not apply to all cases).
 
-__violations__: Array of __args__ that have triggered the error.
+__violations__: Array of __args__ that triggered the error.
 
 __args__: Map with extra error information in the form of key-value pairs.
 
