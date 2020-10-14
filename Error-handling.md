@@ -36,6 +36,8 @@ __errorCode__: A string representing the specific type of error, for instance: i
 
 __field__: The specific field with an error (optional, as it may not apply to all cases).
 
+__violations__: Array of __args__ that have triggered the error.
+
 __args__: Map with extra error information in the form of key-value pairs.
 
 ***
@@ -50,16 +52,19 @@ __a) Validation errors:__
  "messageCode": "client_error.invalid_request"
  "errors": [
   {
-   "errorCode": "user.errors.username.maxLengthExceeded",
+   "errorCode": "InvalidInput",
    "field": "username",
+   "violations": ["minSize", "regex"]
    "args": {
     "minSize": 4,
-    "maxSize": 12
+    "maxSize": 12,
+    "regex": "^[A-Za-z0-9_]{4,12}$"
    }
   },
   {
-   "errorCode": "user.errors.password.minLengthNotMet",
+   "errorCode": "InvalidInput",
    "field": "password",
+   "violations": ["minSize"]
    "args": {
     "minSize": 10
    }
