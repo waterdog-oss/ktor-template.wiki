@@ -36,9 +36,7 @@ __errorCode__: A string representing the specific type of error, for instance: i
 
 __field__: The specific field with an error (optional, as it may not apply to all cases).
 
-__violations__: Array of __args__ that triggered the error.
-
-__args__: Map with extra error information in the form of key-value pairs.
+__rules__: Map with extra error information in the form of key-value pairs.
 
 ***
 ### Examples:
@@ -54,8 +52,7 @@ __a) Validation errors:__
   {
    "errorCode": "InvalidInput",
    "field": "username",
-   "violations": ["minSize", "regex"]
-   "args": {
+   "rules": {
     "minSize": 4,
     "maxSize": 12,
     "regex": "^[A-Za-z0-9_]{4,12}$"
@@ -64,8 +61,7 @@ __a) Validation errors:__
   {
    "errorCode": "InvalidInput",
    "field": "password",
-   "violations": ["minSize"]
-   "args": {
+   "rules": {
     "minSize": 10
    }
   }
