@@ -57,7 +57,7 @@ __a) Validation errors:__
    }
   },
   {
-   "errorCode": "error.users.invalid_password",
+   "errorCode": "error.user.invalid_password",
    "field": "password",
    "rules": {
     "minSize": 10
@@ -76,7 +76,7 @@ __b) Generic business rule violation:__
  "messageCode": "client_error.operation_not_allowed",
  "errors": [
   {
-   "errorCode": "complexUserRuleViolation"
+   "errorCode": "error.billing.complexUserRuleViolation"
    "args": {
        "key1": "value1",
        "key2": "value2"
