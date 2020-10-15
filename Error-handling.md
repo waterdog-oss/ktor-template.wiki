@@ -50,7 +50,7 @@ __a) Validation errors:__
   {
    "errorCode": "error.users.invalid_username",
    "field": "username",
-   "rules": {
+   "args": {
     "minSize": 4,
     "maxSize": 12,
     "regex": "^[A-Za-z0-9_]{4,12}$"
