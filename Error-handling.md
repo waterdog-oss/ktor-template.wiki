@@ -30,13 +30,11 @@ __messageCode__: A string representing the generic i18n error code to be transla
 
 __errors__: Optional list detailing all specific error information, e.g. specific invalid fields in a request.
 
-> Each element of the errors list has an **errorCode**, **args** and an optional **field**. You can see 2 error scenarios in the examples below: `complexUserRuleViolation` and `invalidInput`. Error types should be extended/created according the need of each specific project, these are only basic examples.
-
-__errorCode__: A string representing the specific type of error, for instance: invalidInput.
+__errorCode__: A string representing the specific error message, for instance: "error.users.invalid_username"
 
 __field__: The specific field with an error (optional, as it may not apply to all cases).
 
-__rules__: Map with extra error information in the form of key-value pairs.
+__args__: Map with extra error information in the form of key-value pairs.
 
 ***
 ### Examples:
@@ -48,9 +46,9 @@ __a) Validation errors:__
  "id": "9e74222e-02a8-4983-93d0-47c81e378457",
  "title": "Error inserting user. Please refer to https://...",
  "messageCode": "client_error.invalid_request"
- "errors": [
+ "args": [
   {
-   "errorCode": "InvalidInput",
+   "errorCode": "error.users.invalid_username",
    "field": "username",
    "rules": {
     "minSize": 4,
@@ -59,7 +57,7 @@ __a) Validation errors:__
    }
   },
   {
-   "errorCode": "InvalidInput",
+   "errorCode": "error.users.invalid_password",
    "field": "password",
    "rules": {
     "minSize": 10
