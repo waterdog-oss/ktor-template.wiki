@@ -145,4 +145,4 @@ To centralize and facilitate the error messages management, we've created a new 
 * errors: List<ErrorDefinition>
   * List of specific errors
 
-All data passed inside these exceptions will be catched by `StatusPages` exception handler and converted into an `ErrorDTO` and returned to the client. `ErrorDTO` complies with the format defined [here](#proposed-error-format).
+All data passed inside these exceptions will be catched by `StatusPages` exception handler and converted into an `ErrorDTO` and returned to the client. `ErrorDTO` complies with the format defined [here](#proposed-format).
