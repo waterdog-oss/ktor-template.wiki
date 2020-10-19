@@ -102,7 +102,7 @@ validate(Car::brand).hasSize(3, 10)
 ...
 ```
 
-But where should we put this restrictions? Restrictions must be defined inside `rules` function of `Validatable` class. Any model/domain/DTO class that should be validated, must extend `Validatable` abstract class and **override rules method**. That's the only required thing to do int order to define restrictions.
+But where should we put this restrictions? Restrictions must be defined inside `rules` function of `Validatable` class. **Any model/domain/DTO class that should be validated must extend `Validatable`** abstract class and **override rules method**. That's the only required thing to do int order to define restrictions.
 
 `rules` method receives a `Validator<T>` parameter that you must use in order to validate each field. Example:
 ```
