@@ -144,6 +144,9 @@ To centralize and facilitate the error messages management, we've created a new 
   * Enum value telling the **generic error message code** and the **specific http status code to be returned**
   * This is a key piece, this enum must state exhaustively all possible errors and their corresponding http status code. This way you'll know exactly which http status code and message is returned to the client when you throw and AppException.
   * Example: `InvalidUserInput(HttpStatusCode.BadRequest, "client_error.invalid_parameters")`
+  * Don't confuse this `ErrorCode` enum with `ErrorDefinition.errorCode`
+    * `ErrorCode` is a mapping between http status code and a generic message code
+    * `ErrorDefinition.errorCode` is a string representing a specific error code
 * title: String?
   * Optional human readable title
 * errors: List< ErrorDefinition >
