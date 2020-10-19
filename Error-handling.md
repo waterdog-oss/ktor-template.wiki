@@ -102,7 +102,7 @@ validate(Car::brand).hasSize(3, 10)
 ...
 ```
 
-But where should we put this restrictions? Restrictions must be defined inside `rules` function of `Validatable` class. **Any model/domain/DTO class that should be validated must extend `Validatable`** abstract class and **override rules method**. That's the only required thing to do int order to define restrictions.
+But where should we put this restrictions? Restrictions must be defined inside `rules` function of `Validatable` class. **Any model/domain/DTO class that should be validated must extend `Validatable`** abstract class and **override rules method**. That's the only required thing to do in order to define restrictions.
 
 `rules` method receives a `Validator<T>` parameter that you must use in order to validate each field. Example:
 ```
@@ -117,17 +117,19 @@ override fun rules(validator: Validator<Car>) {
 }
 ```
 
-In this example, we apply the previously discussed brand restriction and we added a couple of new ones for `wheels`. Nothing new in the `hasSize`, but notice that we call `applyRules` inside `validateForEach`. As you can guess, for each element of wheels list this will apply the **rules** defined inside the `Wheels` class. This is very useful so you can validate nested objects at once, but set the rules independently inside each corresponding class.
+In this example, we apply the previously discussed brand restriction and we added a couple of new ones for `wheels`. Nothing new in the `hasSize` restriction, but notice that we call `it.applyRules(this)` inside `validateForEach`. As you can guess, for each element of wheels list the **rules** defined inside `Wheels` class will be applied. This is very useful, you can validate nested objects at once but set the rules independently inside each corresponding class.
 
-And to validate an object:
+> Explaining `it.applyRules(this)`. **it** is an instance of Wheel class and **this** is the anonymous function of type `Validator<Wheel>`
+
+And finally, to validate a Validatable object:
 
 `instance.validate()`
 
-This method will throw an `AppException` when a rule is violated and that will handled on `ExceptionHandler` file. With that in mind, if you are validating, for instance, a DTO received in some endpoint, you don't need to handle the AppException if you don't need to add any extra logic to it. The HTTP response will be built and send to the caller automatically. More details about this in the next section.
+This method will throw an `AppException` when a rule is violated. That exception will be handled on `ExceptionHandler` file. With that in mind, if you are validating, for instance, a DTO received in some endpoint, you don't need to handle the AppException if you don't want to add any extra logic to it. The HTTP response will be built and send to the caller automatically. More details about this in the next section.
 
 ## Exception handling
 
-To centralize and facilitate the error messages management, we've created a new exception `AppException` that **should be used for any controlled exception** and **is used to handle validation errors** discussed before. This exception contains general error information and a list `ErrorDefinition` that contains all specific error data.
+To centralize and facilitate the error messages management, we've created a new `AppException` that **should be used for any controlled exception** and **is used to handle validation errors** discussed before. This exception contains general error information and a list `ErrorDefinition` that contains all specific error data.
 
 `ErrorDefinition`
 * errorCode: String
@@ -145,4 +147,6 @@ To centralize and facilitate the error messages management, we've created a new 
 * errors: List<ErrorDefinition>
   * List of specific errors
 
-All data passed inside these exceptions will be catched by `StatusPages` exception handler and converted into an `ErrorDTO` and returned to the client. `ErrorDTO` complies with the format defined [here](#proposed-format).
+All data passed inside these exceptions will be catched by `StatusPages` exception handler and converted into an `ErrorDTO`. These errors will be serialized and sent to the client. `ErrorDTO` complies with the format defined [here](#proposed-format).
+
+Each `ErrorDTO` has a unique id that will be logged on each exception. This id is sent to the client along all the error data, that should facilitate the error tracking.
