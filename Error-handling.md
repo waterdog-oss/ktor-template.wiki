@@ -86,11 +86,13 @@ __b) Generic business rule violation:__
 }
 ```
 
-***
-### Example of field constraints in code:
+`field` field is optional and won't be returned if empty.
 
-> We rely on an external library called `valiktor` to perform field to field validation. Check more details and source code at https://github.com/valiktor/valiktor
+## Field validation
 
+We rely on an external library called `valiktor` to perform field to field validation. Check more details and source code at https://github.com/valiktor/valiktor
+
+### Field validation example
 
 Say we have an entity called `Car`. In that entity we have 2 attributes: `brand` and `model`. Our business logic says that **brand cannot be empty and must have between 3 and 10 characters**. In our data class we can specify it like:
 
@@ -115,5 +117,24 @@ override fun rules(validator: Validator<Car>) {
 }
 ```
 
-In this example, we apply the previously discussed brand restriction we and a couple of new ones for `wheels`. Nothing new in the `hasSize`, but notice that we call `applyRules` inside `validateForEach`. As you can guess, for each element of wheels list this will apply the **rules** defined inside the `Wheels` class. This is very useful so you can validate nested objects at once, but set the rules independently inside each corresponding class.
+In this example, we apply the previously discussed brand restriction and we added a couple of new ones for `wheels`. Nothing new in the `hasSize`, but notice that we call `applyRules` inside `validateForEach`. As you can guess, for each element of wheels list this will apply the **rules** defined inside the `Wheels` class. This is very useful so you can validate nested objects at once, but set the rules independently inside each corresponding class.
 
+And to validate an object:
+
+`instance.validate()`
+
+This method will throw an `AppException` when a rule is violated and that will handled on `ExceptionHandler` file. With that in mind, if you are validating, for instance, a DTO received in some endpoint, you don't need to handle the AppException if you don't need to add any extra logic to it. The HTTP response will be built and send to the caller automatically. More details about this in the next section.
+
+## Exception handling
+
+To centralize and facilitate the error messages management, we've created a new exception `AppException` that **should be used for any controlled exception** and **is used to handle validation errors** discussed before. A part of AppException we also created a new class `ErrorDefinition` that contains the more specific error definition, passed inside each AppException.
+
+
+
+`AppException`
+* code: ErrorCode
+* title: String?
+* errors: List<ErrorDefinition>
+
+
+`Title` is optional and describe the error in a human readable format.
