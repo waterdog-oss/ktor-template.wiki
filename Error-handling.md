@@ -18,7 +18,7 @@ In most cases the consumers are non-human API clients (web apps, mobile apps). U
 ### References:
 - https://tools.ietf.org/html/rfc7807
 
-## Proposed format:
+## [Proposed Format](#proposed-error-format)
 
 The proposed format does not strictly follow the RFC 7807 because in smaller projects it is uncommon to be able to provide meaningful URIs for error documentation. However it is trivial to update this class in order to comply with said RFC.
 
@@ -127,14 +127,22 @@ This method will throw an `AppException` when a rule is violated and that will h
 
 ## Exception handling
 
-To centralize and facilitate the error messages management, we've created a new exception `AppException` that **should be used for any controlled exception** and **is used to handle validation errors** discussed before. A part of AppException we also created a new class `ErrorDefinition` that contains the more specific error definition, passed inside each AppException.
+To centralize and facilitate the error messages management, we've created a new exception `AppException` that **should be used for any controlled exception** and **is used to handle validation errors** discussed before. This exception contains general error information and a list `ErrorDefinition` that contains all specific error data.
 
-
+`ErrorDefinition`
+* errorCode: String
+  * error message code to be used in clients i18n. Example: `error.validation.username.size`
+* field: String?
+  * Optional. Tells the specific filed where the error occurred. Example: `username`
+* args: Map<String, String>
+  * All useful information for the client. Example: `{ "min": 4, "max": 10 }`
 
 `AppException`
 * code: ErrorCode
+  * Enum value telling the **generic error message code** and the **specific http status code to be returned**
 * title: String?
+  * Optional human readable title
 * errors: List<ErrorDefinition>
+  * List of specific errors
 
-
-`Title` is optional and describe the error in a human readable format.
+All data passed inside these exceptions will be catched by `StatusPages` exception handler and converted into an `ErrorDTO` and returned to the client. `ErrorDTO` complies with the format defined [here](#proposed-error-format).
