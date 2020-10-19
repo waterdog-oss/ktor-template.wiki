@@ -11,7 +11,7 @@ In most cases the consumers are non-human API clients (web apps, mobile apps). U
 
 ### Requirements:
 - Machine readable format: JSON;
-- Errors should have a "type", that identifies the problem type;
+- Errors should have a "code", that identifies the problem type;
 - Human friendly error info: the goal is to help the programmer of the client app to understand the error. The decision to surface that - information to the end user, rests on the client;
 - Format should have optional parameters to describe the specifics of an error, especially for the HTTP status 400 family of errors;
 
@@ -85,3 +85,35 @@ __b) Generic business rule violation:__
  ]
 }
 ```
+
+***
+### Example of field constraints in code:
+
+> We rely on an external library called `valiktor` to perform field to field validation. Check more details and source code at https://github.com/valiktor/valiktor
+
+
+Say we have an entity called `Car`. In that entity we have 2 attributes: `brand` and `model`. Our business logic says that **brand cannot be empty and must have between 3 and 10 characters**. In our data class we can specify it like:
+
+```
+...
+validate(Car::brand).hasSize(3, 10)
+...
+```
+
+But where should we put this restrictions? Restrictions must be defined inside `rules` function of `Validatable` class. Any model/domain/DTO class that should be validated, must extend `Validatable` abstract class and **override rules method**. That's the only required thing to do int order to define restrictions.
+
+`rules` method receives a `Validator<T>` parameter that you must use in order to validate each field. Example:
+```
+override fun rules(validator: Validator<Car>) {
+    validator
+       .validate(Car::brand)
+       .hasSize(3, 10)
+    validator
+       .validate(Car::wheels)
+       .hasSize(4, 6)
+       .validateForEach { it.applyRules(this) }
+}
+```
+
+In this example, we apply the previously discussed brand restriction we and a couple of new ones for `wheels`. Nothing new in the `hasSize`, but notice that we call `applyRules` inside `validateForEach`. As you can guess, for each element of wheels list this will apply the **rules** defined inside the `Wheels` class. This is very useful so you can validate nested objects at once, but set the rules independently inside each corresponding class.
+
