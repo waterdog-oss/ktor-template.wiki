@@ -142,9 +142,11 @@ To centralize and facilitate the error messages management, we've created a new 
 `AppException`
 * code: ErrorCode
   * Enum value telling the **generic error message code** and the **specific http status code to be returned**
+  * This is a key piece, this enum must state exhaustively all possible errors and their corresponding http status code. This way you'll know exactly which http status code and message is returned to the client when you throw and AppException.
+  * Example: `InvalidUserInput(HttpStatusCode.BadRequest, "client_error.invalid_parameters")`
 * title: String?
   * Optional human readable title
-* errors: List<ErrorDefinition>
+* errors: List< ErrorDefinition >
   * List of specific errors
 
 All data passed inside these exceptions will be catched by `StatusPages` exception handler and converted into an `ErrorDTO`. These errors will be serialized and sent to the client. `ErrorDTO` complies with the format defined [here](#proposed-format).
