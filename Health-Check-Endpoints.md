@@ -1,4 +1,16 @@
-# Ktor Template probes
+# Ktor Template Health Check
+
+## Setup
+
+Checks must be placed inside `HealthCheck.kt` file. Inside it we already have 2 default probes - `liveness` and `readiness` - and they are activated in `Application.kt`:
+```
+install(Health) {
+    liveness()
+    readiness()
+}
+```
+
+## Default probes
 
 By default we have 2 probes endpoints:
 
