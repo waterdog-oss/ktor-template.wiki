@@ -29,7 +29,7 @@ Any additional prob can be added with `customCheck` method. This method receives
 * name
    * this will be the content of the json response. For instance, liveness prob could be defined by `customCheck("/liveness", "alive") { true }`
 * check
-   * the function that will actually check if this check is ok or not
+   * the function containing the code that will actually verify if this check is ok or not
    * must return a boolean
 
 
