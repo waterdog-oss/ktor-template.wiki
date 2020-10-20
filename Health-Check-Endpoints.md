@@ -1,4 +1,4 @@
-# Ktor template probes
+# Ktor Template probes
 
 By default we have 2 probes endpoints:
 
