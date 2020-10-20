@@ -14,7 +14,7 @@ The backend template provides the following features out-of-the-box:
 
 2 - [Data Grid Support](https://github.com/waterdog-oss/ktor-template/wiki/Data-grid-support)
 
-3 - [Health Check Endpoints](https://github.com/waterdog-oss/ktor-template/wiki/Health-Check-Probes)
+3 - [Health Check Endpoints](https://github.com/waterdog-oss/ktor-template/wiki/Health-Check-Endpoints)
 
 4 - Integration with SQL databases + database migrations
 
