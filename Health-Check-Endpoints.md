@@ -33,6 +33,29 @@ Any additional prob can be added with `customCheck` method. This method receives
    * must return a boolean
 
 
+## Multiple checks in the same prob
+
+We can set as many checks as we want for each probe endpoint. Say we have an algorithm running in a micro service and we want to check his readiness along with the database. Our setup would look something like this:
+
+```
+customCheck("/readiness", "database") { // our database ping }
+customCheck("/readiness", "algorithm") { // our algorithm ping }
+```
+
+In fact, because `readyCheck` is a facilitator method that internally calls `customCheck("/readiness", ... )`, it could be simplified to:
+```
+readyCheck("database") { // our database ping }
+readyCheck("algorithm") { // our algorithm ping }
+``` 
+
+The response will be
+```
+{
+    "database": true,
+    "algorithm": true
+}
+```
+
 
 
 
