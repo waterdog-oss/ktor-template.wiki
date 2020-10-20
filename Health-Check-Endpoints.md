@@ -19,6 +19,8 @@ By default we have 2 probes endpoints:
 * `readiness`
    * Will return 200OK if ktor was able to access database
 
+If any check fails in these endpoints, `500` will be returned.
+
 ## Liveness response
 ```
 {
