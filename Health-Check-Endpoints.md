@@ -2,7 +2,7 @@
 
 ## Setup
 
-Checks must be placed inside `HealthCheck.kt` file. Inside it we already have 2 default probes - `liveness` and `readiness` - and they are activated in `Application.kt`:
+Checks must be defined as extension functions of `Health.Configuration` inside `HealthCheck.kt` file. We already have 2 default probes - `liveness` and `readiness` - and they are activated in `Application.kt`:
 ```
 install(Health) {
     liveness()
