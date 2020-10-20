@@ -10,11 +10,11 @@ We wanted to capture and standardize our internal approaches to several recurrin
 
 The backend template provides the following features out-of-the-box:
 
-1 - Error handling
+1 - [Error handling](https://github.com/waterdog-oss/ktor-template/wiki/Error-handling)
 
-2 - Data grid support
+2 - [Data Grid Support](https://github.com/waterdog-oss/ktor-template/wiki/Data-grid-support)
 
-3 - Health check endpoint
+3 - [Health Check Endpoints](https://github.com/waterdog-oss/ktor-template/wiki/Health-Check-Probes)
 
 4 - Integration with SQL databases + database migrations
 
