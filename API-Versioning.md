@@ -23,8 +23,8 @@ __/v{version}/resource__: Version specified as part of the URI (e.g. `/v1/resour
 
 __/v{version}/resource?format={format}__: Specifies response format as a query filter (e.g. `/v1/resource?format=csv`). This is an optional parameter and by default it should be JSON
 
-### Deprecated warning:
-Documentation and changelogs should include the deprecated warning and its effective date. We can also include this information in the response headers of deprecated URIs:
+### Deprecation warning:
+Documentation and changelogs should include the Deprecation warning and its effective date. We can also include this information in the response headers of deprecated URIs:
 
 ```
 Deprecation: Sun, 11 Nov 2018 23:59:59 GMT
